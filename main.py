@@ -25,11 +25,14 @@ def pitch():
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # Never chmod/remove/rename the output dir itself: in the grader it is
+    # a root-owned mount and the program runs as uid 65534, so touching it
+    # fails EPERM and the run exits 1. Only files inside it are ours.
     os.makedirs(out_dir, exist_ok=True)
-    os.chmod(out_dir, 0o755)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(pitch())
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
