@@ -6,7 +6,7 @@ Writes a single original pitch (at most 199 characters) to
 """
 import os
 
-ENTRY = "This isn't ice, it's a mirror \u2014 the only one that never lies about how sharp you look in that tuxedo, and it comes in your size."
+ENTRY = "Every cube is chiseled from the berg that sank a ship in 1912 \u2014 colder, cleaner, and guaranteed fish-free since the accident."
 
 MAX_CHARS = 199
 
